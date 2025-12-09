@@ -1,0 +1,63 @@
+{% extends 'turismo/base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="text-primary"><i class="fas fa-route"></i> Mi Plan de Viaje</h2>
+        <p class="text-muted">Gestiona tus próximas aventuras y presupuesto.</p>
+    </div>
+    <div class="col-md-4 text-end align-self-center">
+        <div class="card bg-success text-white">
+            <div class="card-body py-2">
+                <h5 class="m-0">Presupuesto Total: ${{ total }}</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if mi_plan %}
+    <div class="row">
+        <div class="col-12">
+            <div class="list-group shadow-sm">
+                {% for item in mi_plan %}
+                <div class="list-group-item p-4 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 100px; height: 70px; overflow: hidden;" class="rounded me-3">
+                            {% if item.destino.imagen %}
+                                <img src="{{ item.destino.imagen }}" alt="" class="w-100 h-100" style="object-fit: cover;">
+                            {% else %}
+                                <div class="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div>
+                            <h5 class="mb-1 fw-bold">{{ item.destino.nombre }}</h5>
+                            <p class="mb-1 text-muted small"><i class="fas fa-map-pin"></i> {{ item.destino.region }}</p>
+                            <span class="badge bg-info text-dark">{{ item.destino.tipo }}</span>
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <h4 class="text-success mb-2">${{ item.destino.precio }}</h4>
+                        <a href="{% url 'eliminar_itinerario' id_item=item.db_id %}" class="btn btn-outline-danger btn-sm">
+                            <i class="fas fa-trash-alt"></i> Quitar
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            
+        </div>
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-map-signs fa-4x text-muted mb-3"></i>
+        <h3>Tu itinerario está vacío</h3>
+        <p>Ve al listado de destinos y agrega los que más te gusten.</p>
+        <a href="{% url 'destinos_list' %}" class="btn btn-primary">Explorar Destinos</a>
+    </div>
+{% endif %}
+{% endblock %}

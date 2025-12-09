@@ -1,0 +1,144 @@
+{% extends 'turismo/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    
+    <div class="row">
+        <div class="col-md-8">
+            <h1 class="display-4">{{ destino.nombre }}</h1>
+            <p class="lead text-muted"><i class="fas fa-map-marker-alt"></i> {{ destino.region }} - {{ destino.ciudad }}</p>
+            
+            {% if destino.imagen %}
+                <img src="{{ destino.imagen }}" class="img-fluid rounded shadow-sm mb-4" alt="{{ destino.nombre }}" style="width: 100%; height: 400px; object-fit: cover;">
+            {% endif %}
+
+            <h3>Descripción</h3>
+            <p>{{ destino.descripcion }}</p>
+
+            <div class="alert alert-info mt-3" style="background-color: #e8f4f2; border-color: #98C1B3; color: #2C3E50;">
+                <strong>Precio:</strong> ${{ destino.precio }} CLP
+                <span class="badge bg-success ms-2">{{ destino.tipo }}</span>
+            </div>
+
+            <div class="d-grid gap-2 mt-4 mb-4">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'agregar_itinerario' id_destino=destino.id %}" class="btn btn-turismo btn-lg shadow">
+                        <i class="fas fa-calendar-plus"></i> Agregar a mi Plan de Viaje
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-outline-success btn-lg">
+                        <i class="fas fa-user-lock"></i> Inicia sesión para planificar tu viaje
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm sticky-top" style="top: 20px; z-index: 0;">
+                <div class="card-header text-white" style="background-color: #2C3E50;">
+                    <i class="fas fa-map"></i> Ubicación
+                </div>
+                <div class="card-body p-0">
+                    {% if destino.mapa_html %}
+                        <div class="ratio ratio-1x1">
+                            {{ destino.mapa_html|safe }}
+                        </div>
+                    {% else %}
+                        <div class="text-center p-5 text-muted">
+                            <i class="fas fa-map-marked-alt fa-3x mb-3"></i>
+                            <p>No hay mapa disponible.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <a href="{% url 'destinos_list' %}" class="btn btn-secondary mt-3 w-100 rounded-pill">
+                <i class="fas fa-arrow-left"></i> Volver al listado
+            </a>
+        </div>
+    </div>
+
+    <hr class="my-5" style="border-color: #98C1B3;">
+
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="mb-4">💬 Opiniones de viajeros</h3>
+
+            <div class="row">
+                {% if resenas %}
+                    {% for r in resenas %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 h-100 p-3 shadow-sm" style="background-color: #fff; border-radius: 15px;">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center text-dark fw-bold me-3" 
+                                     style="width: 40px; height: 40px; background-color: #F3D06D;">
+                                    {{ r.usuario|slice:":1"|upper }}
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">{{ r.usuario }}</h6>
+                                    <small class="text-muted">{{ r.fecha }}</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-2 text-warning">
+                                {% if r.puntuacion >= 1 %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+                                {% if r.puntuacion >= 2 %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+                                {% if r.puntuacion >= 3 %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+                                {% if r.puntuacion >= 4 %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+                                {% if r.puntuacion >= 5 %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+                                <span class="text-muted small ms-1">({{ r.puntuacion }}/5)</span>
+                            </div>
+
+                            <p class="text-secondary small fst-italic mb-0">"{{ r.comentario }}"</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="alert alert-light text-center border">
+                            <i class="far fa-comment-dots fa-2x mb-2 text-muted"></i>
+                            <p class="mb-0">Aún no hay reseñas para este destino. ¡Sé el primero!</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="card mt-5 bg-light border-0">
+                <div class="card-body">
+                    <h4 class="card-title"><i class="fas fa-pen"></i> Dejar una reseña</h4>
+                    
+                    {% if user.is_authenticated %}
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            {% if form.errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="mb-3">
+                                <label for="id_puntuacion" class="form-label fw-bold">Calificación</label>
+                                {{ form.puntuacion }}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="id_comentario" class="form-label fw-bold">Tu experiencia</label>
+                                {{ form.comentario }}
+                            </div>
+
+                            <button type="submit" class="btn btn-turismo">
+                                <i class="fas fa-paper-plane"></i> Publicar Comentario
+                            </button>
+                        </form>
+                    {% else %}
+                        <div class="text-center py-3">
+                            <p class="text-muted">Debes iniciar sesión para compartir tu opinión.</p>
+                            <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-outline-primary btn-sm rounded-pill">Iniciar Sesión</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

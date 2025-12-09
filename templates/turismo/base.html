@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurismoX - Gestión Turística</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #F7F3E8;    
+            --nav-bg: #98C1B3;    
+            --nav-text: #2C3E50;    
+            --accent-gold: #F3D06D;  
+            --btn-white: #FFFFFF;    
+        }
+
+        body { 
+            background-color: var(--bg-body); 
+            font-family: 'Mulish', sans-serif;
+            color: var(--nav-text);
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+
+        .navbar-custom { 
+            background-color: var(--nav-bg);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+
+        .nav-link-custom {
+            color: #2C3E50 !important;
+            font-weight: 600;
+            margin-right: 20px;
+            position: relative;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-link-custom:hover {
+            color: #000 !important;
+        }
+
+
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2C3E50;
+            transition: width 0.3s;
+        }
+        .nav-link-custom:hover::after {
+            width: 100%;
+        }
+
+
+        .btn-nav-white {
+            background-color: var(--btn-white);
+            color: #2C3E50;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-nav-white:hover {
+            transform: translateY(-2px);
+            background-color: #f8f9fa;
+            color: #000;
+        }
+
+
+        .btn-turismo { 
+            background-color: var(--accent-gold); 
+            color: #333; 
+            border: none;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: bold;
+        }
+        .btn-turismo:hover { 
+            background-color: #e0be5a; 
+        }
+
+        .card { 
+            border: none; 
+            border-radius: 20px; 
+            overflow: hidden;
+        }
+
+
+        .hover-link:hover { color: #98C1B3 !important; padding-left: 5px; transition: all 0.3s; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container-fluid px-5">
+            
+            <a class="navbar-brand me-4" href="{% url 'home' %}" style="color: #2C3E50 !important;">
+                <i class="fas fa-mountain"></i> TurismoX
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                
+                <ul class="navbar-nav me-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="{% url 'home' %}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="{% url 'chat' %}">Planifica con IA</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="{% url 'destinos_list' %}">Destinos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="{% url 'actualizaciones' %}">Actualizaciones</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'itinerario_view' %}" class="btn-nav-white">
+                            <i class="fas fa-suitcase-rolling"></i> Mi Plan de Viaje
+                        </a>
+
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown" style="color: #2C3E50;">
+                                Hola, {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn-nav-white">
+                            Ingresar
+                        </a>
+                        <a href="{% url 'registro' %}" class="btn-nav-white">
+                            <i class="fas fa-user-plus"></i> Registrarse
+                        </a>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer style="background-color: #2C3E50; color: #fff; padding-top: 3rem; margin-top: auto;">
+        <div class="container pb-4">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 style="font-family: 'Playfair Display', serif; color: #98C1B3;">TurismoX</h4>
+                    <p class="small text-white-50">
+                        Redescubre el patrimonio local. Planifica, viaja y apoya a las comunidades con nuestra plataforma inteligente.
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3" style="font-size: 1rem;">Navegación</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'destinos_list' %}" class="text-white-50 text-decoration-none hover-link">Destinos</a></li>
+                        <li class="mb-2"><a href="{% url 'chat' %}" class="text-white-50 text-decoration-none hover-link">Planificador IA</a></li>
+                        <li class="mb-2"><a href="{% url 'registro' %}" class="text-white-50 text-decoration-none hover-link">Registro</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3" style="font-size: 1rem;">Equipo de Desarrollo</h5>
+                    <p class="small text-white-50">
+                        Proyecto de Ingeniería de Software<br>
+                        Equipo: Matías Saavedra, Amaro Astorga, Kevin Palma<br>
+                        
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: #98C1B3;">
+            <div class="text-center small text-white-50 pb-3">
+                &copy; 2025 TurismoX. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

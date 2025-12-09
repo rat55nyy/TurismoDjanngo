@@ -1,0 +1,123 @@
+{% extends 'turismo/base.html' %}
+
+{% block content %}
+<div class="p-5 mb-5 rounded-3 shadow-lg position-relative overflow-hidden" 
+     style="background: linear-gradient(rgba(44,62,80,0.5), rgba(44,62,80,0.7)), url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; color: white; border-radius: 25px !important; min-height: 500px; display: flex; align-items: center; justify-content: center;">
+    
+    <div class="text-center position-relative" style="z-index: 2; max-width: 800px;">
+        <h1 class="display-3 fw-bold mb-3" style="font-family: 'Playfair Display', serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            Descubre el encanto local
+        </h1>
+        <p class="lead mb-4 fs-4 text-white opacity-90" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+            Conecta con rutas culturales, apoya a emprendedores locales y planifica tu próxima aventura de forma inteligente y sostenible.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'destinos_list' %}" class="btn btn-turismo btn-lg px-4 shadow-lg fw-bold border-0">
+                <i class="fas fa-map-marked-alt"></i> Explorar Destinos
+            </a>
+            
+            {% if not user.is_authenticated %}
+            <a href="{% url 'registro' %}" class="btn btn-outline-light btn-lg px-4 fw-bold shadow-lg">
+                <i class="fas fa-user-plus"></i> Únete a la comunidad
+            </a>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-12 mb-4">
+        <h2 class="fw-bold" style="color: #2C3E50; font-family: 'Playfair Display', serif;">Todo lo que necesitas para tu viaje</h2>
+        <p class="text-muted">Una plataforma integral para el turista moderno.</p>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 feature-card p-4 shadow-sm border-0">
+            <div class="icon-box mb-3 mx-auto bg-light text-success">
+                <i class="fas fa-compass fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">Rutas Patrimoniales</h5>
+            <p class="small text-muted">Accede a información  sobre atractivos locales y circuitos culturales poco difundidos.</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 feature-card p-4 shadow-sm border-0">
+            <div class="icon-box mb-3 mx-auto bg-light text-warning">
+                <i class="fas fa-calculator fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">Planifica tu Presupuesto</h5>
+            <p class="small text-muted">Crea itinerarios personalizados ajustados a tu dinero y tiempo disponible de forma sencilla.</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 feature-card p-4 shadow-sm border-0">
+            <div class="icon-box mb-3 mx-auto bg-light text-info">
+                <i class="fas fa-robot fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">Asistente Inteligente</h5>
+            <p class="small text-muted">¿Dudas? Nuestro chat con IA te sugiere destinos y resuelve consultas al instante.</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 feature-card p-4 shadow-sm border-0">
+            <div class="icon-box mb-3 mx-auto bg-light text-danger">
+                <i class="fas fa-heart fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">Apoyo Local</h5>
+            <p class="small text-muted">Tus reseñas y visitas impulsan el crecimiento de emprendedores y artesanos de la zona.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 rounded-4 overflow-hidden shadow mb-5" style="background-color: #2C3E50;">
+    <div class="row g-0 align-items-center">
+        <div class="col-md-6 p-5 text-white">
+            <h3 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif; color: #98C1B3;">Turismo con Impacto</h3>
+            <p class="mb-4 opacity-75">
+                Nuestro proyecto busca resolver la falta de difusión de los atractivos locales. 
+                Al usar TurismoX, estás contribuyendo directamente al desarrollo económico y cultural 
+                de las comunidades, fomentando un turismo más justo y sostenible.
+            </p>
+            <a href="{% url 'actualizaciones' %}" class="btn btn-outline-light rounded-pill px-4 fw-bold">
+                Ver Novedades
+            </a>
+        </div>
+        <div class="col-md-6 bg-white h-100 d-flex align-items-center justify-content-center p-5">
+            <div class="text-center text-muted">
+                <div class="d-flex justify-content-center mb-3">
+                    <i class="fas fa-store-alt fa-3x mx-3 text-success"></i>
+                    <i class="fas fa-mountain fa-4x mx-3 text-primary"></i>
+                    <i class="fas fa-camera fa-3x mx-3 text-warning"></i>
+                </div>
+                <h5 class="mt-3 fw-bold text-dark">Conectando identidad</h5>
+                <p class="small">Tecnología al servicio de la cultura.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+    .feature-card {
+        transition: all 0.3s ease;
+        border-radius: 20px;
+    }
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+{% endblock %}

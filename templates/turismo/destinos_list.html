@@ -1,0 +1,123 @@
+{% extends 'turismo/base.html' %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2 class="display-5 fw-bold" style="color: #2b2b2b;">Destinos Disponibles</h2>
+    <p class="text-muted">Filtra por destino y conecta con experiencias únicas.</p>
+</div>
+
+{% if user.is_superuser %}
+<div class="container mb-4 text-end">
+    <a href="{% url 'destino_create' %}" class="btn btn-success btn-lg shadow-sm">
+        <i class="fas fa-plus-circle"></i> Crear Nuevo Destino
+    </a>
+</div>
+{% endif %}
+
+<div class="card shadow-sm border-0 mb-5 p-3" style="border-radius: 50px; background: white;">
+    <div class="card-body py-1">
+        <form method="GET" class="row g-2 align-items-center">
+            
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-0"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" name="q" class="form-control border-0" placeholder="Buscar destino..." value="{{ q }}" style="box-shadow: none;">
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <select name="filtro" class="form-select border-0" style="box-shadow: none; color: #666;">
+                    <option value="nombre" {% if filtro_actual == 'nombre' %}selected{% endif %}>Por Nombre</option>
+                    <option value="region" {% if filtro_actual == 'region' %}selected{% endif %}>Por Región</option>
+                    <option value="tipo" {% if filtro_actual == 'tipo' %}selected{% endif %}>Por Tipo</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="orden" class="form-select border-0" style="box-shadow: none; color: #666;">
+                    <option value="" {% if not orden_actual %}selected{% endif %}>Orden Predeterminado</option>
+                    <option value="precio_asc" {% if orden_actual == 'precio_asc' %}selected{% endif %}>Precio: Menor a Mayor</option>
+                    <option value="precio_desc" {% if orden_actual == 'precio_desc' %}selected{% endif %}>Precio: Mayor a Menor</option>
+                    <option value="az" {% if orden_actual == 'az' %}selected{% endif %}>Alfabético (A-Z)</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-turismo w-100">Aplicar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    {% for destino in destinos %}
+    <div class="col-md-4 mb-5">
+        <div class="card h-100 hover-card">
+            
+            <div style="position: relative;">
+                {% if destino.imagen %}
+                    <img src="{{ destino.imagen }}" class="card-img-top" alt="{{ destino.nombre }}" style="height: 250px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                        <i class="fas fa-image fa-3x text-secondary"></i>
+                    </div>
+                {% endif %}
+
+                <span class="badge rounded-pill" 
+                      style="position: absolute; top: 15px; left: 15px; background-color: #98C1B3; color: white; padding: 8px 15px; font-weight: normal;">
+                    <i class="fas fa-check-circle small"></i> {{ destino.tipo }}
+                </span>
+            </div>
+
+            <div class="card-body pt-4 px-4">
+                <h5 class="card-title fw-bold mb-1">{{ destino.nombre }}</h5>
+                <p class="text-muted small mb-3">{{ destino.ciudad }}, {{ destino.region }}</p>
+                
+                <p class="card-text text-secondary" style="font-size: 0.95rem;">
+                    {{ destino.descripcion|truncatechars:90 }}
+                </p>
+
+                <div class="mt-4 d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'destino_detail' id=destino.id %}" class="text-decoration-none fw-bold" style="color: #98C1B3;">
+                            Ver más
+                        </a>
+                    </div>
+                    
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold fs-5">${{ destino.precio }}</span>
+                        
+                        {% if user.is_superuser %}
+                             <a href="{% url 'destino_edit' id=destino.id %}" class="btn btn-light btn-sm rounded-circle shadow-sm" style="width: 35px; height: 35px; padding: 6px;">
+                                <i class="fas fa-pencil text-muted"></i>
+                            </a>
+                            <a href="{% url 'destino_delete' id=destino.id %}" class="btn btn-danger btn-sm rounded-circle shadow-sm" style="width: 35px; height: 35px; padding: 6px;" onclick="return confirm('¿Estás seguro de eliminar este destino?');">
+                                <i class="fas fa-trash text-white"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <h3>No encontramos destinos </h3>
+        {% if user.is_superuser %}
+            <p>¡Eres administrador! Agrega el primero.</p>
+            <a href="{% url 'destino_create' %}" class="btn btn-success mt-3">Crear Destino</a>
+        {% else %}
+            <a href="{% url 'destinos_list' %}" class="btn btn-outline-secondary mt-3">Ver todo</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+        transition: transform 0.3s ease;
+    }
+</style>
+{% endblock %}

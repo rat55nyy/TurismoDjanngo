@@ -1,0 +1,46 @@
+{% extends 'turismo/base.html' %}
+
+{% block content %}
+{% include 'turismo/estilos_auth.html' %} <div class="row justify-content-center mt-5 mb-5">
+    <div class="col-md-5">
+        <div class="card auth-card">
+            <div class="auth-header">
+                Registro
+            </div>
+            <div class="auth-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        {{ form.username }}
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        {{ form.email }}
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        {{ form.password1 }} 
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-check-circle"></i></span>
+                        {{ form.password2 }}
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-auth">Crear Cuenta</button>
+                    </div>
+                </form>
+                
+                <div class="auth-footer">
+                    <small>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia Sesión</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
